@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Sense Circle</title>
+  <meta name="description" content="My Sense Circle — A calm, evidence-led oasis for lifelong health where science, clinicians, and peers come together." />
+  <meta property="og:title" content="My Sense Circle" />
+  <meta property="og:description" content="My Sense Circle — A calm, evidence-led oasis for lifelong health where science, clinicians, and peers come together." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="preload" as="image" href="assets/hero-bg.jpg" />
+  <link rel="preload" as="image" href="assets/hero-depth.png" />
+  <style id="shc-loader-style">
+    #shc-loader-root {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: #ffffff;
+      opacity: 1;
+      transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1) 80ms;
+    }
+
+    #shc-loader-root.shc-loader-is-exiting {
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .shc-loader-ring {
+      width: clamp(110px, 14vw, 156px);
+      height: clamp(110px, 14vw, 156px);
+      overflow: visible;
+      transform-origin: center center;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 0 8px rgba(143, 127, 104, 0.28));
+    }
+
+    .shc-loader-track {
+      stroke: rgba(28, 28, 30, 0.08);
+      stroke-width: 1px;
+      fill: none;
+    }
+
+    .shc-loader-progress {
+      stroke: #1c1c1e;
+      stroke-width: 1.35px;
+      stroke-linecap: round;
+      fill: none;
+    }
+
+    .shc-loader-ring.shc-loader-is-pulsing {
+      animation: shc-loader-pulse 150ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .shc-loader-ring.shc-loader-is-expanding {
+      filter: none;
+      animation: shc-loader-iris-expand 780ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+    }
+
+    @keyframes shc-loader-pulse {
+      0% {
+        transform: scale(1);
+      }
+      55% {
+        transform: scale(1.035);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes shc-loader-iris-expand {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: scale(16);
+        opacity: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #shc-loader-root {
+        transition: opacity 300ms ease;
+      }
+
+      .shc-loader-ring.shc-loader-is-pulsing,
+      .shc-loader-ring.shc-loader-is-expanding {
+        animation: none;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="shc-loader-root" role="status" aria-live="polite" aria-label="Loading">
+    <svg class="shc-loader-ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <circle class="shc-loader-track" cx="50" cy="50" r="46" vector-effect="non-scaling-stroke" />
+      <circle class="shc-loader-progress" cx="50" cy="50" r="46" transform="rotate(-90 50 50)" stroke-dasharray="289.027" stroke-dashoffset="289.027" vector-effect="non-scaling-stroke" />
+    </svg>
+  </div>
+  <header class="site-header">
+    <div class="site-header__id">
+      <a href="#top" class="site-header__logo-link" aria-label="Sense">
+        <img src="assets/Sense_Logo_wordmarkicon.svg" alt="Sense" class="site-header__logo" />
+      </a>
+    </div>
+    <nav class="site-header__nav" data-header-nav aria-label="Primary">
+      <span class="site-header__pill" data-nav-pill aria-hidden="true"></span>
+      <a href="#about" data-nav-tab="about">About</a>
+      <a href="#my-circle" data-nav-tab="my-circle">My Circle</a>
+      <a href="#evidences" data-nav-tab="evidences">Evidences</a>
+      <a href="#my-sense" data-nav-tab="my-sense">My Sense</a>
+      <a href="#recognition" data-nav-tab="recognition">Experts</a>
+    </nav>
+    <div class="header-actions">
+      <div class="site-header__glass-pill">
+        <button type="button" class="site-header__membership">MEMBERSHIP</button>
+        <button type="button" class="site-header__account" aria-label="Account">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6" />
+          </svg>
+        </button>
+      </div>
+      <button type="button" class="site-header__donation">DONATION</button>
+    </div>
+  </header>
+
+  <div id="mobile-menu" class="aw-menu" aria-label="Mobile Navigation">
+    <button type="button" class="aw-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="aw-menu-list">
+      <span>Menu</span>
+    </button>
+    <ul id="aw-menu-list" class="aw-menu-list" aria-hidden="true">
+      <li style="--i:0"><button type="button" data-nav="#about" tabindex="-1"><span>About</span></button></li>
+      <li style="--i:1"><button type="button" data-nav="#my-circle" tabindex="-1"><span>My Circle</span></button></li>
+      <li style="--i:2"><button type="button" data-nav="#evidences" tabindex="-1"><span>Evidences</span></button></li>
+      <li style="--i:3"><button type="button" data-nav="#my-sense" tabindex="-1"><span>My Sense</span></button></li>
+      <li style="--i:4"><button type="button" data-nav="#recognition" tabindex="-1"><span>Experts</span></button></li>
+    </ul>
+  </div>
+
+  <main id="app"><!-- Custom Section Placeholder: formerly (05) AWARDS --></main>
+  <div id="portal-root"></div>
+
+  <template id="awards-showcase-template">
+    <div class="awards-showcase-pin" data-awards-pin aria-hidden="true">
+      <img class="dream-sen-portrait" src="assets/dr-sen-photo.png" alt="Dr. Chandan K. Sen" decoding="async" />
+      <div class="dream-sen-copy">
+        <p class="dream-sen-subtitle" data-dream-subtitle>Director, McGowan Institute for Regenerative<br />Medicine, University of Pittsburgh</p>
+        <p class="dream-sen-bio" data-dream-bio><strong>Dr. Chandan K. Sen</strong> is a pioneer in regenerative medicine and translational wound care, serving as Director of the McGowan Institute for Regenerative Medicine at the University of Pittsburgh and Chief Scientific Officer for UPMC Wound Care Services. Renowned for co-inventing Tissue Nano transfection and wireless electroceutical dressings, he holds 29 U.S. patents, has authored over 400 publications, and is a Fellow of the National Academy of Inventors and recipient of the 2026 ADA Roger E. Pecoraro Award.</p>
+      </div>
+      <button type="button" class="experts-view-more-btn" data-experts-view-more aria-label="View More" tabindex="-1">
+        <span class="experts-view-more-btn__label">VIEW MORE</span>
+        <span class="experts-view-more-btn__dots" aria-hidden="true">
+          <i class="experts-view-more-btn__dot"></i>
+          <i class="experts-view-more-btn__dot"></i>
+          <i class="experts-view-more-btn__dot"></i>
+        </span>
+      </button>
+    </div>
+  </template>
+
+  <template id="contact-stage-template">
+    <div class="contact-pin" data-contact-pin>
+      <canvas class="support-helix-canvas" data-support-helix-canvas aria-hidden="true"></canvas>
+      <div class="md-horizontal-track" data-md-track>
+        <div class="md-panel md-panel--membership">
+          <div class="contact-solid-bg" aria-hidden="true"></div>
+          <div class="contact-fluted-panel" data-contact-fluted-panel aria-hidden="true">
+            <canvas class="contact-fluted-canvas" data-contact-fluted-canvas></canvas>
+          </div>
+          <div class="contact-signup-box" data-contact-signup-box aria-label="Membership signup">
+        <div class="signup-left-slot">
+          <div class="signup-left-slides" aria-hidden="true">
+            <div class="signup-left-slide is-active" data-join-slide="0">
+              <img class="signup-left-slide__img" src="assets/join-slides/slide-1.webp" alt="" loading="lazy" decoding="async" />
+            </div>
+            <div class="signup-left-slide" data-join-slide="1">
+              <img class="signup-left-slide__img" src="assets/join-slides/slide-2.webp" alt="" loading="lazy" decoding="async" />
+            </div>
+            <div class="signup-left-slide" data-join-slide="2">
+              <img class="signup-left-slide__img" src="assets/join-slides/slide-3.webp" alt="" loading="lazy" decoding="async" />
+            </div>
+            <div class="signup-left-slide" data-join-slide="3">
+              <img class="signup-left-slide__img" src="assets/join-slides/slide-4.webp" alt="" loading="lazy" decoding="async" />
+            </div>
+          </div>
+          <div class="signup-left-scrim" aria-hidden="true"></div>
+          <div class="signup-left-content">
+            <div class="signup-left-brand">
+              <img src="assets/Sense_Logo_wordmarkicon.svg" alt="SENSE" class="signup-left-logo" />
+              <button type="button" class="join-exit-btn" data-join-exit aria-hidden="true">&larr; Back</button>
+            </div>
+            <div class="signup-left-bottom">
+              <div class="signup-left-indicators" role="group" aria-label="Membership highlights">
+                <button type="button" class="signup-left-dot is-active" data-join-dot="0" aria-label="Slide 1" aria-pressed="true"></button>
+                <button type="button" class="signup-left-dot" data-join-dot="1" aria-label="Slide 2" aria-pressed="false"></button>
+                <button type="button" class="signup-left-dot" data-join-dot="2" aria-label="Slide 3" aria-pressed="false"></button>
+                <button type="button" class="signup-left-dot" data-join-dot="3" aria-label="Slide 4" aria-pressed="false"></button>
+              </div>
+              <div class="signup-left-cta-stack" aria-live="polite">
+                <div class="signup-left-cta is-active" data-join-cta="0">
+                  <p class="signup-left-eyebrow">CURATED OASIS</p>
+                  <p class="signup-left-headline">A quiet circle for lifelong health, guided by peer-reviewed science.</p>
+                </div>
+                <div class="signup-left-cta" data-join-cta="1">
+                  <p class="signup-left-eyebrow">GRADED EVIDENCE</p>
+                  <p class="signup-left-headline">Clarity from clinicians and researchers—without commercial noise.</p>
+                </div>
+                <div class="signup-left-cta" data-join-cta="2">
+                  <p class="signup-left-eyebrow">UNBOUGHT SCIENCE</p>
+                  <p class="signup-left-headline">Independent insights, distilled for adults seeking trusted stewardship.</p>
+                </div>
+                <div class="signup-left-cta" data-join-cta="3">
+                  <p class="signup-left-eyebrow">BY INVITATION</p>
+                  <p class="signup-left-headline">Step into an intentional community built on evidence, not hype.</p>
+                </div>
+              </div>
+              <button type="button" class="signup-glass-btn signup-join-btn" data-join-sense-btn>JOIN THE SENSE</button>
+              <div class="signup-left-members" aria-label="SENSE founding members">
+                <div class="signup-left-avatars" aria-hidden="true">
+                  <span class="signup-left-avatar" data-initials="CS">
+                    <img src="assets/members/member-1.webp" alt="" loading="lazy" decoding="async" />
+                  </span>
+                  <span class="signup-left-avatar" data-initials="AR">
+                    <img src="assets/members/member-2.webp" alt="" loading="lazy" decoding="async" />
+                  </span>
+                  <span class="signup-left-avatar" data-initials="MK">
+                    <img src="assets/members/member-3.webp" alt="" loading="lazy" decoding="async" />
+                  </span>
+                </div>
+                <div class="signup-left-members__copy">
+                  <p class="signup-left-members__title">100+ Founding Members</p>
+                  <p class="signup-left-members__sub">Clinicians, scientists, and peers already inside SENSE.</p>
+                </div>
+              </div>
+            </div>
+            <div class="join-guide-panel" data-join-guide-panel aria-hidden="true">
+              <div class="join-guide-header">
+                <p class="join-guide-eyebrow">SENSE MEMBERSHIP INTAKE</p>
+                <h2 class="join-guide-heading">Member Registration</h2>
+              </div>
+              <div class="join-guide-body">
+                <div class="join-guide-slides" aria-live="polite">
+                  <div class="join-guide-slide is-active" data-guide-slide="0">
+                    <div class="join-guide-icon" aria-hidden="true">
+                      <svg class="join-guide-svg join-guide-svg--clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                        <circle class="join-clock-ring" cx="12" cy="12" r="9" />
+                        <path class="join-clock-hour" d="M12 7.5V12" />
+                        <path class="join-clock-minute" d="M12 12L15.2 13.8" />
+                      </svg>
+                    </div>
+                    <h3 class="join-guide-title">Takes 3–5 Minutes</h3>
+                    <p class="join-guide-copy">Your entries are preserved as you move back and forth between steps.</p>
+                  </div>
+                  <div class="join-guide-slide" data-guide-slide="1">
+                    <div class="join-guide-icon" aria-hidden="true">
+                      <svg class="join-guide-svg join-guide-svg--doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                        <path d="M14 3v5h5" />
+                        <path class="join-doc-line join-doc-line--1" d="M9 12h6" />
+                        <path class="join-doc-line join-doc-line--2" d="M9 15.5h6" />
+                        <path class="join-doc-line join-doc-line--3" d="M9 18.5h3.5" />
+                      </svg>
+                    </div>
+                    <h3 class="join-guide-title">What You Will Need</h3>
+                    <p class="join-guide-copy">Emergency contact details, current medications, known allergies, and medical history.</p>
+                  </div>
+                  <div class="join-guide-slide" data-guide-slide="2">
+                    <div class="join-guide-icon" aria-hidden="true">
+                      <svg class="join-guide-svg join-guide-svg--shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                        <path class="join-shield-body" d="M12 3l7 3v5.5c0 4.6-3 8.5-7 9.8-4-1.3-7-5.2-7-9.8V6l7-3z" />
+                        <path class="join-shield-check" d="M9.2 12.2l1.9 1.9 3.8-4.1" />
+                      </svg>
+                    </div>
+                    <h3 class="join-guide-title">Privacy &amp; Data Protection</h3>
+                    <p class="join-guide-copy">Submitted directly over HTTPS to our secure backend. Never exposed in URLs or public logs.</p>
+                  </div>
+                </div>
+                <div class="join-guide-indicators" role="group" aria-label="Onboarding guidance">
+                  <button type="button" class="join-guide-dot is-active" data-guide-dot="0" aria-label="Guidance slide 1" aria-pressed="true"></button>
+                  <button type="button" class="join-guide-dot" data-guide-dot="1" aria-label="Guidance slide 2" aria-pressed="false"></button>
+                  <button type="button" class="join-guide-dot" data-guide-dot="2" aria-label="Guidance slide 3" aria-pressed="false"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="signup-right-stage">
+          <canvas class="signup-logo-canvas" data-signup-logo-canvas aria-hidden="true"></canvas>
+          <div class="signup-right-ui" data-signup-right-ui>
+            <div class="signup-signin-panel">
+              <p class="signup-signin-eyebrow">Already a Member?</p>
+
+              <div class="signup-trigger-wrap">
+                <div class="signup-trigger-inner">
+                  <button
+                    type="button"
+                    class="signup-glass-btn"
+                    data-signup-trigger
+                    aria-expanded="false"
+                  >
+                    SIGN IN
+                  </button>
+                </div>
+              </div>
+
+              <div class="signup-form-wrap">
+                <div class="signup-form-inner">
+                  <form class="signup-form" data-signup-form novalidate>
+                    <input
+                      type="email"
+                      class="signup-input"
+                      name="email"
+                      autocomplete="email"
+                      placeholder="Email address"
+                      aria-label="Email address"
+                      required
+                    />
+                    <div class="signup-password-field">
+                      <input
+                        type="password"
+                        class="signup-input signup-input--password"
+                        name="password"
+                        autocomplete="current-password"
+                        placeholder="Password"
+                        aria-label="Password"
+                        data-signup-password
+                        required
+                      />
+                      <button
+                        type="button"
+                        class="signup-eye-btn"
+                        data-signup-eye
+                        aria-label="Show password"
+                        aria-pressed="false"
+                      >
+                        <svg class="signup-eye-icon signup-eye-icon--show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z" />
+                          <circle cx="12" cy="12" r="3" />
+                        </svg>
+                        <svg class="signup-eye-icon signup-eye-icon--hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M17.94 17.94A10.94 10.94 0 0 1 12 18c-6.5 0-10-6-10-6a18.5 18.5 0 0 1 5.06-5.94" />
+                          <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 6 10 6a18.5 18.5 0 0 1-2.16 3.19" />
+                          <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+                          <line x1="2" y1="2" x2="22" y2="22" />
+                        </svg>
+                      </button>
+                    </div>
+                    <div class="signup-form-actions">
+                      <button type="submit" class="signup-glass-btn signup-glass-btn--submit">
+                        CONTINUE
+                      </button>
+                      <button type="button" class="signup-back-btn" data-signup-back>
+                        <span class="signup-back-arrow" aria-hidden="true">&larr;</span> Back
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              <div class="signup-divider" aria-hidden="true">
+                <span>or continue with</span>
+              </div>
+
+              <div class="signup-social-row">
+                <button type="button" class="signup-social-btn" aria-label="Continue with Google">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M21.35 11.1h-9.17v2.96h5.27c-.23 1.48-1.74 4.35-5.27 4.35-3.17 0-5.76-2.63-5.76-5.87s2.59-5.87 5.76-5.87c1.81 0 3.02.77 3.71 1.44l2.53-2.44C16.81 4.17 14.71 3.25 12.18 3.25c-5.13 0-9.3 4.17-9.3 9.29s4.17 9.29 9.3 9.29c5.37 0 8.93-3.77 8.93-9.09 0-.61-.07-1.08-.16-1.64z" />
+                  </svg>
+                </button>
+                <button type="button" class="signup-social-btn" aria-label="Continue with Apple">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M16.36 12.79c-.02-2.25 1.84-3.34 1.92-3.39-1.05-1.53-2.68-1.74-3.25-1.76-1.37-.14-2.7.82-3.4.82-.71 0-1.79-.8-2.95-.78-1.5.02-2.9.88-3.67 2.23-1.58 2.74-.4 6.79 1.12 9 .75 1.08 1.63 2.29 2.79 2.25 1.13-.04 1.56-.72 2.92-.72 1.36 0 1.75.72 2.94.7 1.22-.02 1.98-1.09 2.71-2.18.87-1.26 1.22-2.49 1.24-2.55-.03-.01-2.35-.9-2.37-3.62zM14.13 6.23c.61-.75 1.03-1.78.91-2.82-.89.04-1.97.59-2.6 1.33-.56.65-1.06 1.71-.93 2.72.99.08 2-.5 2.62-1.23z" />
+                  </svg>
+                </button>
+                <button type="button" class="signup-social-btn" aria-label="Continue with Microsoft">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M3.5 3.5h8.1v8.1H3.5V3.5zm8.9 0h8.1v8.1h-8.1V3.5zM3.5 12.4h8.1v8.1H3.5v-8.1zm8.9 0h8.1v8.1h-8.1v-8.1z" />
+                  </svg>
+                </button>
+                <button type="button" class="signup-social-btn" aria-label="Continue with LinkedIn">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M6.94 8.5H3.56V19.5h3.38V8.5zM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92zM20.44 13.02c0-3.09-1.65-4.74-4.14-4.74-1.85 0-2.68 1.02-3.14 1.73V8.5H9.79c.04.96 0 11 0 11h3.37v-6.14c0-.33.02-.66.12-.9.26-.66.86-1.34 1.86-1.34 1.31 0 1.84 1 1.84 2.47v5.91h3.46v-6.48z" />
+                  </svg>
+                </button>
+                <button type="button" class="signup-social-btn" aria-label="Continue with X">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="join-wizard-stage" data-join-wizard aria-hidden="true">
+            <div class="join-stepper">
+              <div class="join-stepper-list" role="tablist" aria-label="Registration steps">
+                <button type="button" class="join-step-pill is-active" data-step-btn="0" role="tab" aria-selected="true">
+                  <span class="join-step-badge">
+                    <span class="join-step-num">1</span>
+                    <svg class="join-step-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3.5 8.5l3 3 6-6.5" />
+                    </svg>
+                  </span>
+                  <span class="join-step-label">Personal</span>
+                </button>
+                <button type="button" class="join-step-pill" data-step-btn="1" role="tab" aria-selected="false">
+                  <span class="join-step-badge">
+                    <span class="join-step-num">2</span>
+                    <svg class="join-step-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3.5 8.5l3 3 6-6.5" />
+                    </svg>
+                  </span>
+                  <span class="join-step-label">Contact</span>
+                </button>
+                <button type="button" class="join-step-pill" data-step-btn="2" role="tab" aria-selected="false">
+                  <span class="join-step-badge">
+                    <span class="join-step-num">3</span>
+                    <svg class="join-step-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3.5 8.5l3 3 6-6.5" />
+                    </svg>
+                  </span>
+                  <span class="join-step-label">Health</span>
+                </button>
+                <button type="button" class="join-step-pill" data-step-btn="3" role="tab" aria-selected="false">
+                  <span class="join-step-badge">
+                    <span class="join-step-num">4</span>
+                    <svg class="join-step-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3.5 8.5l3 3 6-6.5" />
+                    </svg>
+                  </span>
+                  <span class="join-step-label">Review</span>
+                </button>
+              </div>
+              <div class="join-progress-track" aria-hidden="true">
+                <div class="join-progress-fill" data-join-progress-fill></div>
+              </div>
+            </div>
+
+            <div class="join-form-scroll" data-lenis-prevent data-join-form-scroll>
+              <form class="join-wizard-form" data-join-wizard-form novalidate>
+                <div class="join-step-pane is-active" data-step-pane="0">
+                  <div class="join-pane-head">
+                    <h3 class="join-pane-title">Personal Info</h3>
+                    <p class="join-pane-sub">Tell us who is joining so we can prepare your SENSE profile.</p>
+                  </div>
+                  <div class="join-field">
+                    <label class="join-label" for="join-full-name">Full Name <span class="join-req">*</span></label>
+                    <input id="join-full-name" type="text" class="signup-input join-input" name="fullName" autocomplete="name" placeholder="e.g. Elena Vance" required />
+                  </div>
+                  <div class="join-field-row">
+                    <div class="join-field">
+                      <label class="join-label" id="join-dob-label" for="join-dob-trigger">Date of Birth <span class="join-req">*</span></label>
+                      <div class="join-glass-picker" data-dob-picker>
+                        <input type="hidden" name="dob" required data-dob-value />
+                        <button
+                          id="join-dob-trigger"
+                          type="button"
+                          class="signup-input join-input join-picker-trigger is-placeholder"
+                          data-dob-trigger
+                          aria-labelledby="join-dob-label join-dob-trigger"
+                          aria-haspopup="dialog"
+                          aria-expanded="false"
+                        >
+                          <span class="join-picker-text" data-dob-display>dd-mm-yyyy</span>
+                          <svg class="join-picker-icon join-picker-icon--cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3.5" y="4.5" width="17" height="16" rx="2.5" />
+                            <path d="M8 2.75v3.5M16 2.75v3.5M3.5 9.5h17" />
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="join-field">
+                      <label class="join-label" id="join-gender-label" for="join-gender-trigger">Gender</label>
+                      <div class="join-glass-picker" data-gender-picker>
+                        <input type="hidden" name="gender" value="Prefer not to say" data-gender-value />
+                        <button
+                          id="join-gender-trigger"
+                          type="button"
+                          class="signup-input join-input join-picker-trigger"
+                          data-gender-trigger
+                          aria-labelledby="join-gender-label join-gender-trigger"
+                          aria-haspopup="listbox"
+                          aria-expanded="false"
+                        >
+                          <span class="join-picker-text" data-gender-display>Prefer not to say</span>
+                          <svg class="join-picker-icon join-picker-icon--chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M6 9l6 6 6-6" />
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="join-field">
+                    <label class="join-label" for="join-city">City / Region <span class="join-req">*</span></label>
+                    <input id="join-city" type="text" class="signup-input join-input" name="city" autocomplete="address-level2" placeholder="e.g. San Francisco, CA" required />
+                  </div>
+                </div>
+
+                <div class="join-step-pane" data-step-pane="1">
+                  <div class="join-pane-head">
+                    <h3 class="join-pane-title">Contact</h3>
+                    <p class="join-pane-sub">Primary contact details and a trusted emergency contact.</p>
+                  </div>
+                  <div class="join-field">
+                    <label class="join-label" for="join-email">Email Address <span class="join-req">*</span></label>
+                    <input id="join-email" type="email" class="signup-input join-input" name="email" autocomplete="email" placeholder="you@example.com" required />
+                  </div>
+                  <div class="join-field">
+                    <label class="join-label" for="join-phone">Phone Number <span class="join-req">*</span></label>
+                    <input id="join-phone" type="tel" class="signup-input join-input" name="phone" autocomplete="tel" placeholder="+1 (555) 000-0000" required />
+                  </div>
+                  <div class="join-field-row">
+                    <div class="join-field">
+                      <label class="join-label" for="join-emergency-name">Emergency Contact Name <span class="join-req">*</span></label>
+                      <input id="join-emergency-name" type="text" class="signup-input join-input" name="emergencyName" placeholder="Full name" required />
+                    </div>
+                    <div class="join-field">
+                      <label class="join-label" for="join-emergency-phone">Emergency Contact Phone <span class="join-req">*</span></label>
+                      <input id="join-emergency-phone" type="tel" class="signup-input join-input" name="emergencyPhone" placeholder="+1 (555) 000-0000" required />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="join-step-pane" data-step-pane="2">
+                  <div class="join-pane-head">
+                    <h3 class="join-pane-title">Health Information</h3>
+                    <p class="join-pane-sub">Share relevant medical details so your clinician can review them prior to your visit.</p>
+                  </div>
+                  <div class="join-field">
+                    <label class="join-label" for="join-health-concern">Main Health Concern / Reason for Visit <span class="join-req">*</span></label>
+                    <textarea id="join-health-concern" class="signup-input join-textarea" name="healthConcern" rows="2" placeholder="Routine checkup" required></textarea>
+                  </div>
+                  <div class="join-field">
+                    <label class="join-label" for="join-medical-conditions">Existing Medical Conditions <span class="join-req">*</span></label>
+                    <textarea id="join-medical-conditions" class="signup-input join-textarea" name="medicalConditions" rows="2" placeholder="None" required></textarea>
+                  </div>
+                  <div class="join-field">
+                    <label class="join-label" for="join-medications">Current Medications <span class="join-req">*</span></label>
+                    <textarea id="join-medications" class="signup-input join-textarea" name="medications" rows="2" placeholder="None" required></textarea>
+                  </div>
+                  <div class="join-field">
+                    <label class="join-label" for="join-allergies">Known Allergies <span class="join-req">*</span></label>
+                    <textarea id="join-allergies" class="signup-input join-textarea" name="allergies" rows="2" placeholder="None" required></textarea>
+                  </div>
+                  <div class="join-field">
+                    <label class="join-label" for="join-medical-history">Previous Medical History <span class="join-req">*</span></label>
+                    <textarea id="join-medical-history" class="signup-input join-textarea" name="medicalHistory" rows="2" placeholder="None" required></textarea>
+                  </div>
+                  <div class="join-field">
+                    <label class="join-label" for="join-additional-notes">Additional Information (Optional)</label>
+                    <textarea id="join-additional-notes" class="signup-input join-textarea" name="additionalNotes" rows="2" placeholder="Any preferred appointment notes, accessibility needs, or questions for the doctor"></textarea>
+                  </div>
+                </div>
+
+                <div class="join-step-pane" data-step-pane="3">
+                  <div class="join-pane-head">
+                    <h3 class="join-pane-title">Review Application</h3>
+                    <p class="join-pane-sub">Confirm your details before submitting your SENSE membership intake.</p>
+                  </div>
+                  <div class="join-review-groups" data-join-review></div>
+                </div>
+              </form>
+            </div>
+
+            <p class="join-step-error" data-join-error role="alert" aria-live="polite" hidden></p>
+
+            <div class="join-wizard-footer">
+              <button type="button" class="join-back-pill" data-join-prev>Back</button>
+              <button type="button" class="signup-glass-btn join-next-pill" data-join-next>Continue</button>
+            </div>
+
+            <div
+              class="join-glass-popover join-dob-popover"
+              data-dob-popover
+              data-lenis-prevent
+              role="dialog"
+              aria-modal="false"
+              aria-label="Choose date of birth"
+              hidden
+              aria-hidden="true"
+            >
+              <div class="join-dob-head">
+                <button type="button" class="join-dob-nav" data-dob-prev aria-label="Previous month">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 18l-6-6 6-6" />
+                  </svg>
+                </button>
+                <div class="join-dob-selectors">
+                  <button type="button" class="join-dob-sel-btn" data-dob-month-btn aria-expanded="false"></button>
+                  <button type="button" class="join-dob-sel-btn is-tabular" data-dob-year-btn aria-expanded="false"></button>
+                </div>
+                <button type="button" class="join-dob-nav" data-dob-next aria-label="Next month">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg>
+                </button>
+              </div>
+              <div class="join-dob-views">
+                <div class="join-dob-calendar-view" data-dob-view="days">
+                  <div class="join-dob-weekdays" aria-hidden="true">
+                    <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                  </div>
+                  <div class="join-dob-days" data-dob-days role="grid" aria-label="Calendar days"></div>
+                </div>
+                <div class="join-dob-months" data-dob-view="months" hidden></div>
+                <div class="join-dob-years" data-dob-view="years" data-lenis-prevent hidden></div>
+              </div>
+              <div class="join-dob-footer">
+                <button type="button" class="join-dob-action" data-dob-clear>Clear</button>
+                <button type="button" class="join-dob-action join-dob-action--done" data-dob-done>Done</button>
+              </div>
+            </div>
+
+            <div
+              class="join-glass-popover join-select-popover"
+              data-gender-popover
+              data-lenis-prevent
+              role="listbox"
+              aria-labelledby="join-gender-label"
+              hidden
+              aria-hidden="true"
+            >
+              <button type="button" class="join-select-opt is-selected" role="option" aria-selected="true" data-gender-opt="Prefer not to say">
+                <span>Prefer not to say</span>
+                <svg class="join-select-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.5 8.5l3 3 6-6.5" />
+                </svg>
+              </button>
+              <button type="button" class="join-select-opt" role="option" aria-selected="false" data-gender-opt="Female">
+                <span>Female</span>
+                <svg class="join-select-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.5 8.5l3 3 6-6.5" />
+                </svg>
+              </button>
+              <button type="button" class="join-select-opt" role="option" aria-selected="false" data-gender-opt="Male">
+                <span>Male</span>
+                <svg class="join-select-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.5 8.5l3 3 6-6.5" />
+                </svg>
+              </button>
+              <button type="button" class="join-select-opt" role="option" aria-selected="false" data-gender-opt="Non-binary">
+                <span>Non-binary</span>
+                <svg class="join-select-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.5 8.5l3 3 6-6.5" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="join-success-view" data-join-success hidden aria-hidden="true">
+              <div class="join-success-ring" aria-hidden="true">
+                <svg class="join-success-svg" viewBox="0 0 52 52" fill="none">
+                  <circle class="join-success-circle" cx="26" cy="26" r="23" stroke="currentColor" stroke-width="2.2" />
+                  <path class="join-success-tick" d="M15.5 26.5l7 7 14-15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h3 class="join-success-title">Application Received</h3>
+              <p class="join-success-copy">Thank you for applying to SENSE. Our clinical team will review your intake details and reach out shortly.</p>
+              <button type="button" class="signup-glass-btn join-success-btn" data-join-success-back>Back to Sign In</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+        <div class="md-panel md-panel--support" id="support-panel" data-support aria-label="Support SENSE and Newsletter">
+          <span id="donation" class="md-donation-anchor" aria-hidden="true"></span>
+          <div class="support-stage" data-support-stage>
+            <article class="support-card support-card--donation" data-support-card="donation" aria-labelledby="support-donation-title">
+              <div class="support-card__body">
+                <div class="support-card__brand-row">
+                  <img src="assets/Sense_Logo_wordmarkicon.svg" alt="SENSE" class="support-card__logo" />
+                  <p class="support-eyebrow support-eyebrow--teal">DONATION-SUPPORTED NON-PROFIT</p>
+                </div>
+                <h2 id="support-donation-title" class="support-headline">Sustain <em>unbought</em> science.</h2>
+                <p class="support-copy">Every contribution keeps SENSE independent, ad-free, and guided strictly by peer-reviewed evidence.</p>
+
+                <div class="support-freq" role="group" aria-label="Donation frequency" data-support-freq data-freq="one-time">
+                  <span class="support-sliding-pill" data-freq-pill aria-hidden="true"></span>
+                  <button type="button" class="support-freq__btn is-active" data-freq-opt="one-time" aria-pressed="true">One-Time</button>
+                  <button type="button" class="support-freq__btn" data-freq-opt="monthly" aria-pressed="false">Monthly</button>
+                </div>
+
+                <div class="support-amounts" role="group" aria-label="Donation amount" data-support-amounts>
+                  <span class="support-amount-sliding-pill" data-amount-pill aria-hidden="true"></span>
+                  <button type="button" class="support-amount-pill" data-amount-opt="25" aria-pressed="false">$25</button>
+                  <button type="button" class="support-amount-pill is-active" data-amount-opt="50" aria-pressed="true">$50</button>
+                  <button type="button" class="support-amount-pill" data-amount-opt="100" aria-pressed="false">$100</button>
+                  <button type="button" class="support-amount-pill" data-amount-opt="custom" aria-pressed="false">Custom</button>
+                </div>
+
+                <div class="support-custom-wrap" data-custom-wrap aria-hidden="true">
+                  <div class="support-custom-inner">
+                    <label class="support-sr-only" for="support-custom-amount">Custom donation amount in USD</label>
+                    <div class="support-custom-field">
+                      <span class="support-custom-prefix" aria-hidden="true">$</span>
+                      <input
+                        id="support-custom-amount"
+                        type="number"
+                        inputmode="decimal"
+                        min="1"
+                        step="1"
+                        class="signup-input support-custom-input"
+                        data-custom-amount
+                        placeholder="Enter amount (USD)"
+                        tabindex="-1"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="support-card__footer">
+                <button type="button" class="signup-glass-btn support-donate-btn" data-donate-submit data-magnetic-btn>
+                  <span class="support-btn__label" data-btn-label>SUPPORT SENSE</span>
+                  <span class="support-btn__check" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <path class="support-btn__check-path" d="M4.5 10.5l3.5 3.5 7.5-8" />
+                    </svg>
+                  </span>
+                </button>
+                <p class="support-status" data-donate-status role="status" aria-live="polite" hidden></p>
+                <p class="support-note">100% allocated to scientific curation &amp; community stewardship.</p>
+              </div>
+            </article>
+
+            <div class="support-dispatch" data-support-dispatch aria-labelledby="support-newsletter-title">
+              <div class="dispatch-header">
+                <p class="dispatch-eyebrow">THE SENSE DISPATCH &middot; PERIODIC BRIEFING</p>
+                <h2 id="support-newsletter-title" class="dispatch-headline">Graded evidence, <em>distilled.</em></h2>
+                <p class="dispatch-lead">Periodic research syntheses and clinical notes from our stewards—never promotional noise.</p>
+              </div>
+
+              <ul class="dispatch-index" aria-label="Dispatch editorial principles">
+                <li class="dispatch-index__row">
+                  <span class="dispatch-index__num">01</span>
+                  <span class="dispatch-index__title">Peer-Reviewed Syntheses</span>
+                  <span class="dispatch-index__meta">Graded clinical evidence</span>
+                </li>
+                <li class="dispatch-index__row">
+                  <span class="dispatch-index__num">02</span>
+                  <span class="dispatch-index__title">Steward Perspectives</span>
+                  <span class="dispatch-index__meta">Notes from medical &amp; research leads</span>
+                </li>
+                <li class="dispatch-index__row">
+                  <span class="dispatch-index__num">03</span>
+                  <span class="dispatch-index__title">Unbought Cadence</span>
+                  <span class="dispatch-index__meta">Zero ads, zero commercial sponsors</span>
+                </li>
+              </ul>
+
+              <div class="dispatch-subscribe-wrap">
+                <form class="dispatch-pill-form" data-newsletter-form data-dispatch-pill novalidate>
+                  <label class="support-sr-only" for="support-newsletter-email">Email address</label>
+                  <input
+                    id="support-newsletter-email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    class="dispatch-pill-input"
+                    data-newsletter-email
+                    placeholder="Enter your email address"
+                    required
+                  />
+                  <button type="submit" class="signup-glass-btn dispatch-pill-btn" data-newsletter-submit data-magnetic-btn>
+                    <span class="support-btn__label" data-btn-label>SUBSCRIBE</span>
+                    <span class="dispatch-pill-btn__arrow" aria-hidden="true">&rarr;</span>
+                    <span class="support-btn__check" aria-hidden="true">
+                      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <path class="support-btn__check-path" d="M4.5 10.5l3.5 3.5 7.5-8" />
+                      </svg>
+                    </span>
+                  </button>
+                </form>
+                <p class="support-status dispatch-status" data-newsletter-status role="status" aria-live="polite" hidden></p>
+                <p class="dispatch-caption">Unsubscribe anytime. Zero third-party sharing.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <template id="footer-stage-template">
+    <div class="sense-footer__grid-lines" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="sense-footer__inner">
+      <div class="sense-footer__main">
+        <div class="sense-footer__brand" data-footer-brand>
+          <svg class="sense-footer__emboss-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1950.06 614.93" role="img" aria-label="SENSE">
+            <g class="sense-footer__emboss-paths">
+              <path fill-rule="evenodd" d="M298.66,355.82c-14.5-.2-29.2-.6-43.2,4.7-46.9,17.8-60.8,73.4-22.2,107.8,23.4,20.8,59.1,24.2,87.4,11.8a97.77,97.77,0,0,0,39.1-31.8c10-13.8,16.4-30.2,17.3-47.2,2.2-42-29.9-69-65.4-83.8-14.7-6.1-30.4-9.8-46-13.1-53.2-11.5-114-20.8-150-66.4-10.6-13.5-17.5-29.2-19-46.4a89.9,89.9,0,0,1,2.3-29.7c4.5-18,14.4-34.3,24.3-49.8-15.8,13.9-31.3,27.9-45.1,43.9C29.06,212.42-4.34,286.92.46,363c2,31.5,10,61.9,22,90.9,30,72.1,89.9,127.9,165,150.5a241,241,0,0,0,95.9,9.1,234.1,234.1,0,0,0,71-19.4c85.2-38.8,136.4-138.3,110.8-229.5a173.34,173.34,0,0,0-10.6-29,219.13,219.13,0,0,0-37-53.1c-12.7-13.4-30.5-27.3-29.4-47.8.9-16.1,12.2-30.8,20.9-43.6,6.4-9.3,13-18.6,19.5-27.8,19.3-27.1,44.2-63.6,52.4-95.8,5.5-21.4,3.3-41.2-17.6-52.9a97.86,97.86,0,0,0-23.2-9c-24.6-6.3-50.3-6.5-75.5-4.5-61.3,4.9-130.6,28.9-179.3,67-23.8,18.6-46.8,42.4-50.8,73.7a64.62,64.62,0,0,0,4.5,34.2c14.2,32.7,55.8,52.4,88,62.5,61.9,19.3,134.1,21.1,174.5,79.9a111.37,111.37,0,0,1,13.4,26.7,117.58,117.58,0,0,1,6.1,45.2,137.87,137.87,0,0,1-13.5,52.8,152.7,152.7,0,0,1-44.1,54.8c-20,15.3-43.9,26.2-68.8,30.1a138.07,138.07,0,0,1-66-5.5c-53.8-18.1-90.6-79.3-66.5-134.1a89,89,0,0,1,61.1-50.1,92.7,92.7,0,0,1,40.6-.5,75.11,75.11,0,0,1,18.8,6.6,92.5,92.5,0,0,1,8.7,4.9,29.81,29.81,0,0,1,4,3c.7.6,1.6,1.2,2.3,1.9C298.06,354.72,298.26,355.42,298.66,355.82Zm-10.3,98.7a43.55,43.55,0,0,1-18.5-3.5c-43.2-19.4-30.7-85.2,17.4-86.2a45.37,45.37,0,0,1,17.5,3.3C349.26,386,336.56,453.92,288.36,454.52Z" />
+              <path d="M751.06,254.72l19.6-23.2a102.91,102.91,0,0,0-18.1-14c-28.2-16.3-65.1-19.2-95.7-8.5-29.3,10.3-51.6,34.4-43.8,67.4,9.1,38.5,59.2,45.7,90.9,54.8,16.6,4.8,39.1,11.5,37.8,32.9-1,17.2-18,26.7-33.2,29.4a89.25,89.25,0,0,1-45.2-4.4,91.23,91.23,0,0,1-20.4-10.4,114,114,0,0,1-9.7-7c-1.6-1.2-3-2.6-4.6-3.9-.8-.6-1.4-1.5-2.1-2.1-.5-.4-1.1-.6-1.6-1l-21.6,20.4c28.7,34.4,79.1,47,121.9,36,32.7-8.4,59.3-32.7,54.5-69-5.4-40.6-55.4-48.8-87.5-57.7-14.4-4-36.8-9-41.1-25.9-4.6-18,10.9-30,26.4-33.5C705.56,228.72,728.76,238.22,751.06,254.72Z" />
+              <rect x="889.06" y="207.22" width="167" height="31.6" />
+              <rect x="889.76" y="297.52" width="151.2" height="31.8" />
+              <rect x="889.06" y="388.62" width="167.2" height="31.7" />
+              <path d="M1391.26,420.42l-.1-213.2-36.2.1v160.1l-140.3-160.2-34.7.2v213l36.6-.1V262.12l139.1,158.2Z" />
+              <path d="M1620.66,414.12c15.6-4,28.9-11.8,37.7-21.8,9.6-11,13.5-24.3,11.5-39.3-1.8-13.9-9.7-24.2-24.7-32.6-13.8-7.7-31.2-12.2-46.6-16.2-3.8-1-7.5-1.9-11-2.9a27.59,27.59,0,0,1-2.7-.8c-15.3-4.2-38.4-10.4-43.4-30.3a29.63,29.63,0,0,1,3.4-23.5c5.5-8.9,16.1-16,28.5-18.8a83.6,83.6,0,0,1,19.1-2.2c18.3,0,35.9,6.1,54.9,19.1l10.8-12.8a72.65,72.65,0,0,0-11.7-8.4c-15.5-8.9-34.6-13.9-53.8-13.9h0a106.51,106.51,0,0,0-35.9,6c-23.7,8.3-46.5,28.2-39.2,58.9,3,12.6,11.6,22.5,26.3,30.3,13.7,7.2,30.6,11.6,45.5,15.5,5,1.3,9.7,2.5,14.2,3.8,16.7,4.8,44.6,12.9,43,40.3-1.3,21.8-21.9,33.1-39.2,36.1a85.87,85.87,0,0,1-15.2,1.3,97.64,97.64,0,0,1-33.7-6.1,103.84,103.84,0,0,1-22-11.2,122.17,122.17,0,0,1-10.2-7.4c-1-.8-2-1.7-3-2.5-.2-.1-.3-.3-.5-.4l-11.9,11.2c19.7,20.3,49.4,32.3,80.7,32.3A113.83,113.83,0,0,0,1620.66,414.12Z" />
+              <rect x="1796.76" y="214.42" width="153.3" height="17.2" />
+              <rect x="1796.86" y="304.72" width="137.7" height="17.4" />
+              <rect x="1796.76" y="395.82" width="153.3" height="17.3" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="sense-footer__cols">
+          <div class="sense-footer__col">
+            <h3 class="sense-footer__col-title">Explore</h3>
+            <ul class="sense-footer__list">
+              <li><button type="button" class="sense-footer__link" data-footer-scroll="#about">About</button></li>
+              <li><button type="button" class="sense-footer__link" data-footer-scroll="#my-circle">My Circle</button></li>
+              <li><button type="button" class="sense-footer__link" data-footer-scroll="#evidences">Evidences</button></li>
+              <li><button type="button" class="sense-footer__link" data-footer-scroll="#my-sense">My Sense</button></li>
+              <li><button type="button" class="sense-footer__link" data-footer-scroll="#recognition">Experts</button></li>
+              <li><button type="button" class="sense-footer__link" data-footer-scroll="#contact">Membership</button></li>
+              <li><button type="button" class="sense-footer__link" data-footer-scroll="#donation">Donation</button></li>
+            </ul>
+          </div>
+
+          <div class="sense-footer__col">
+            <h3 class="sense-footer__col-title">Stewardship &amp; Info</h3>
+            <ul class="sense-footer__list">
+              <li><span class="sense-footer__item">Chandan K. Sen Foundation</span></li>
+              <li><span class="sense-footer__item">Non-Profit Transparency</span></li>
+              <li><span class="sense-footer__item">Editorial Standards</span></li>
+              <li><span class="sense-footer__item">Privacy Policy</span></li>
+              <li><span class="sense-footer__item">Terms of Use</span></li>
+            </ul>
+          </div>
+
+          <div class="sense-footer__col">
+            <h3 class="sense-footer__col-title">Connect</h3>
+            <div class="sense-footer__connect">
+              <a class="sense-footer__email" href="mailto:hello@sensehealthcircle.org">hello@sensehealthcircle.org</a>
+              <div class="sense-footer__socials" aria-label="SENSE social links">
+                <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z" />
+                  </svg>
+                </a>
+                <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" />
+                    <circle cx="12" cy="12" r="4.1" />
+                    <circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none" />
+                  </svg>
+                </a>
+                <a href="#" target="_blank" rel="noopener noreferrer" aria-label="X">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M18.244 3H21l-6.56 7.498L22 21h-5.956l-4.664-6.102L6.04 21H3.28l7.016-8.018L3 3h6.108l4.216 5.573L18.244 3zm-.968 16.2h1.527L8.24 4.71H6.6l10.676 14.49z" />
+                  </svg>
+                </a>
+                <a href="#" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2.5" y="5.2" width="19" height="13.6" rx="4" />
+                    <polygon points="10.2,9.2 15.8,12 10.2,14.8" fill="currentColor" stroke="none" />
+                  </svg>
+                </a>
+              </div>
+              <button type="button" class="sense-footer__top-btn" data-footer-scroll="#top">
+                <span>Back to Top</span>
+                <span aria-hidden="true">&uarr;</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sense-footer__legal">
+        <span>&copy; 2026 SENSE Health Circle. Donation-supported non-profit initiative.</span>
+        <span>All evidence curated independently without commercial sponsorship.</span>
+      </div>
+    </div>
+  </template>
+
+  <div class="dream-logo-stage" data-dream-logo aria-hidden="true">
+    <div class="dream-logo-lockup">
+      <svg class="dream-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1950.06 614.93" fill="currentColor" focusable="false">
+        <g class="dream-logo-icon">
+          <path fill-rule="evenodd" d="M298.66,355.82c-14.5-.2-29.2-.6-43.2,4.7-46.9,17.8-60.8,73.4-22.2,107.8,23.4,20.8,59.1,24.2,87.4,11.8a97.77,97.77,0,0,0,39.1-31.8c10-13.8,16.4-30.2,17.3-47.2,2.2-42-29.9-69-65.4-83.8-14.7-6.1-30.4-9.8-46-13.1-53.2-11.5-114-20.8-150-66.4-10.6-13.5-17.5-29.2-19-46.4a89.9,89.9,0,0,1,2.3-29.7c4.5-18,14.4-34.3,24.3-49.8-15.8,13.9-31.3,27.9-45.1,43.9C29.06,212.42-4.34,286.92.46,363c2,31.5,10,61.9,22,90.9,30,72.1,89.9,127.9,165,150.5a241,241,0,0,0,95.9,9.1,234.1,234.1,0,0,0,71-19.4c85.2-38.8,136.4-138.3,110.8-229.5a173.34,173.34,0,0,0-10.6-29,219.13,219.13,0,0,0-37-53.1c-12.7-13.4-30.5-27.3-29.4-47.8.9-16.1,12.2-30.8,20.9-43.6,6.4-9.3,13-18.6,19.5-27.8,19.3-27.1,44.2-63.6,52.4-95.8,5.5-21.4,3.3-41.2-17.6-52.9a97.86,97.86,0,0,0-23.2-9c-24.6-6.3-50.3-6.5-75.5-4.5-61.3,4.9-130.6,28.9-179.3,67-23.8,18.6-46.8,42.4-50.8,73.7a64.62,64.62,0,0,0,4.5,34.2c14.2,32.7,55.8,52.4,88,62.5,61.9,19.3,134.1,21.1,174.5,79.9a111.37,111.37,0,0,1,13.4,26.7,117.58,117.58,0,0,1,6.1,45.2,137.87,137.87,0,0,1-13.5,52.8,152.7,152.7,0,0,1-44.1,54.8c-20,15.3-43.9,26.2-68.8,30.1a138.07,138.07,0,0,1-66-5.5c-53.8-18.1-90.6-79.3-66.5-134.1a89,89,0,0,1,61.1-50.1,92.7,92.7,0,0,1,40.6-.5,75.11,75.11,0,0,1,18.8,6.6,92.5,92.5,0,0,1,8.7,4.9,29.81,29.81,0,0,1,4,3c.7.6,1.6,1.2,2.3,1.9C298.06,354.72,298.26,355.42,298.66,355.82Zm-10.3,98.7a43.55,43.55,0,0,1-18.5-3.5c-43.2-19.4-30.7-85.2,17.4-86.2a45.37,45.37,0,0,1,17.5,3.3C349.26,386,336.56,453.92,288.36,454.52Z"/>
+        </g>
+        <g class="dream-logo-keep-sen">
+          <path id="letter-s-1" d="M751.06,254.72l19.6-23.2a102.91,102.91,0,0,0-18.1-14c-28.2-16.3-65.1-19.2-95.7-8.5-29.3,10.3-51.6,34.4-43.8,67.4,9.1,38.5,59.2,45.7,90.9,54.8,16.6,4.8,39.1,11.5,37.8,32.9-1,17.2-18,26.7-33.2,29.4a89.25,89.25,0,0,1-45.2-4.4,91.23,91.23,0,0,1-20.4-10.4,114,114,0,0,1-9.7-7c-1.6-1.2-3-2.6-4.6-3.9-.8-.6-1.4-1.5-2.1-2.1-.5-.4-1.1-.6-1.6-1l-21.6,20.4c28.7,34.4,79.1,47,121.9,36,32.7-8.4,59.3-32.7,54.5-69-5.4-40.6-55.4-48.8-87.5-57.7-14.4-4-36.8-9-41.1-25.9-4.6-18,10.9-30,26.4-33.5C705.56,228.72,728.76,238.22,751.06,254.72Z"/>
+          <g id="letter-e-1">
+            <rect x="889.06" y="207.22" width="167" height="31.6"/>
+            <rect x="889.76" y="297.52" width="151.2" height="31.8"/>
+            <rect x="889.06" y="388.62" width="167.2" height="31.7"/>
+          </g>
+          <path id="letter-n" d="M1391.26,420.42l-.1-213.2-36.2.1v160.1l-140.3-160.2-34.7.2v213l36.6-.1V262.12l139.1,158.2Z"/>
+        </g>
+        <g class="dream-logo-dissolve-se">
+          <path d="M1620.66,414.12c15.6-4,28.9-11.8,37.7-21.8,9.6-11,13.5-24.3,11.5-39.3-1.8-13.9-9.7-24.2-24.7-32.6-13.8-7.7-31.2-12.2-46.6-16.2-3.8-1-7.5-1.9-11-2.9a27.59,27.59,0,0,1-2.7-.8c-15.3-4.2-38.4-10.4-43.4-30.3a29.63,29.63,0,0,1,3.4-23.5c5.5-8.9,16.1-16,28.5-18.8a83.6,83.6,0,0,1,19.1-2.2c18.3,0,35.9,6.1,54.9,19.1l10.8-12.8a72.65,72.65,0,0,0-11.7-8.4c-15.5-8.9-34.6-13.9-53.8-13.9h0a106.51,106.51,0,0,0-35.9,6c-23.7,8.3-46.5,28.2-39.2,58.9,3,12.6,11.6,22.5,26.3,30.3,13.7,7.2,30.6,11.6,45.5,15.5,5,1.3,9.7,2.5,14.2,3.8,16.7,4.8,44.6,12.9,43,40.3-1.3,21.8-21.9,33.1-39.2,36.1a85.87,85.87,0,0,1-15.2,1.3,97.64,97.64,0,0,1-33.7-6.1,103.84,103.84,0,0,1-22-11.2,122.17,122.17,0,0,1-10.2-7.4c-1-.8-2-1.7-3-2.5-.2-.1-.3-.3-.5-.4l-11.9,11.2c19.7,20.3,49.4,32.3,80.7,32.3A113.83,113.83,0,0,0,1620.66,414.12Z"/>
+          <rect x="1796.76" y="214.42" width="153.3" height="17.2"/>
+          <rect x="1796.86" y="304.72" width="137.7" height="17.4"/>
+          <rect x="1796.76" y="395.82" width="153.3" height="17.3"/>
+        </g>
+      </svg>
+      <svg class="dream-logo-chandan" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2010.32 174.42" fill="currentColor" focusable="false">
+        <path fill-rule="evenodd" d="M152.35,146.78l-.27-1c-.47-1-2.41-2.2-3.22-3-2.7-2.63-5.37-5.27-8.15-7.81-1.33-1.22-3.53-4.06-5-4.82l-1-.21c-10.68,9.51-19.66,16.12-34,19.1a59.71,59.71,0,0,1-18,.51,71.18,71.18,0,0,1-21-5.45c-3.24-1.38-6.07-3.59-9-5.52-17-11.2-25-32.09-24.78-51.8a71.5,71.5,0,0,1,5.51-27,57.63,57.63,0,0,1,4.56-8c13.34-21.56,40.49-30.52,64.71-25.32a57.12,57.12,0,0,1,23,10.94c3.15,2.48,6,5.4,9,8L152.3,28.78l-.13-1c-.34-.86-1.81-1.88-2.46-2.55-1.81-1.86-3.63-3.71-5.56-5.45-9.24-8.34-20.55-13.54-32.44-16.7a91.71,91.71,0,0,0-82,17.9c-7.14,5.95-14.07,13.5-18.35,21.8C3.89,57.25.13,70.29,0,86.78c-.16,21.06,5.46,39.38,18.41,56,8.12,10.42,21.94,20.8,34.3,25.36a126,126,0,0,0,17,4.86c6.8,1.48,14.07,1.5,21,1.37a87.68,87.68,0,0,0,24-3.39,115,115,0,0,0,13-5C137,161.82,145.6,154.32,152.35,146.78Z"/>
+        <path fill-rule="evenodd" d="M378.44,171.78l-.05-169-.68-.59c-1.26-.44-6.35,0-8,0q-6.49,0-13,0c-1.41,0-3.67-.42-5,0l-.82.6-.22,71-1,.55a14.33,14.33,0,0,1-3,0c-3.33,0-6.67,0-10,0l-28,0q-15,0-30,0l-12,0c-1.52,0-3.53.35-5,0l-1-.48-.25-71-.75-.6c-1.3-.42-6.33,0-8,0l-12,0c-1.74,0-4.35-.5-6,0l-.78.54v169l.79.64c1.23.43,6.37,0,8,0,4,0,8,0,12,0,1.43,0,4.78.43,6,0l.8-.64c.09-16.33,0-32.67,0-49,0-5.33,0-10.67,0-16a58.36,58.36,0,0,1,0-7c0-.36.39-.64.45-1h89.49l.27,73,1,.65c1.33.43,3.59,0,5,0l13,0c1.44,0,7,.41,8,0Z"/>
+        <path fill-rule="evenodd" d="M844.71,2.5l-27-.22-.44.5c-.5,1.61,0,7.92,0,10,0,8,0,16,0,24,0,19,0,38,0,57q0,9.5,0,19c0,3,.25,6,0,9-.05.48-.44.88-.51,1.35L721.71,2.2h-15c-1.43,0-5.9-.36-7,0l-.58.56c-.35,37-.07,74,0,111,0,12.33,0,24.67,0,37,0,5,0,10,0,15,0,1.38-.42,4.84,0,6l.6.63c6,.05,12,0,18,0,1.65,0,6.72.45,8,0l.91-.67.09-118.43c.28.25.75.21,1,.49,2.78,3.09,5.26,6.62,7.76,9.94,5.85,7.76,12,15.36,18,23,6.31,8,12.89,15.84,19,24,3.58,4.75,7.59,9.18,11.07,14,4.48,6.22,9.79,11.86,14.39,18,3.57,4.77,7.42,9.32,11.11,14,4.15,5.26,8,10.85,12.67,15.65l23-.16Z"/>
+        <path fill-rule="evenodd" d="M1553.27,2.78l-.56-.53c-1.31-.48-3.6,0-5,0h-13c-1.74,0-6.61-.44-8,0l-.74.58-.26,120.36c-4.83-4.32-8.54-10.25-12.6-15.36-7.09-8.93-14.61-17.7-21.2-27-1.71-2.42-3.73-4.67-5.57-7-6.28-8-12.79-15.87-18.88-24-12-15.93-24.51-31.42-36.75-47.13l-1-.5a17.83,17.83,0,0,0-4,0l-10,0c-1.83,0-5.36-.46-7,0l-1,.59V171.9l1,.54c1.7.46,6,0,8,0,6,0,12,0,18-.09l.48-.58c.52-1.69,0-6.95,0-9,0-7.33,0-14.67,0-22q0-29,0-58c0-6.33,0-12.67,0-19,0-3-.27-6.06,0-9,0-.47.47-.85.55-1.32l94,118.74,23,.27.65-.69c.43-1.1,0-4.66,0-6,0-5,0-10,0-15q0-18.5,0-37C1553.33,76.79,1553.82,39.76,1553.27,2.78Z"/>
+        <path fill-rule="evenodd" d="M1912,171.78l-74.73-92,.29-1c.38-1,2.09-2.23,2.82-3q3.3-3.51,6.61-7c4.07-4.3,8.15-8.62,12.13-13,10.37-11.4,20.88-22.66,31.31-34,5.8-6.31,11.9-12.42,17.39-19-.4-.07-.67-.49-1.07-.59-2.12-.49-6.63,0-9,0-7,0-14-.06-21,.06l-85,89.52-.43-89-.57-.54c-1.28-.46-6.35,0-8,0-4,0-8,0-12,0-1.74,0-4.35-.49-6,0l-.83.56-.11,169,.94.67c1.28.43,6.34,0,8,0h18l.63-.65c.47-1.24,0-3.66,0-5v-11c0-9,0-18,0-27l27.35-29.29,61,72.86c6.32.2,12.67.12,19,.1,3.88,0,8.16.52,12,0C1911.18,172.38,1911.49,171.87,1912,171.78Z"/>
+        <path d="M1097.36,58.78a82.36,82.36,0,0,0-9.8-20c-13.08-20.23-34.93-30.84-57.85-35.28-7.16-1.38-14.74-1.33-22-1.32l-23,0c-14.65,0-29.37-.36-44,.15v170c14.64.41,29.34.1,44,.1,15.24,0,30.91,1.07,46-1.37,19-3.07,39.77-12.81,51.92-28.27,1.07-1.36,2.38-2.58,3.35-4a100.65,100.65,0,0,0,11.69-23c3.32-9,4.29-19.43,4.29-29A92.63,92.63,0,0,0,1097.36,58.78Zm-26.47,50c-7.11,20.89-23.92,33.86-45.18,38.26-9.76,2-20.09,1.34-30,1.32-6.33,0-12.67,0-19,0-1.64,0-6.73.43-8,0l-.53-.53.19-121c7.82-.85,16.33-.4,24.34-.42,9.92,0,21.28-.78,31,1.17a97.67,97.67,0,0,1,14,3.87c16.3,5.9,29.15,21,33.7,37.38a67.23,67.23,0,0,1,2.66,18C1074,94.05,1073.23,101.88,1070.89,108.78Z"/>
+        <path d="M551.71,2.3l-26-.11c-.24.35-.78.44-1,.8a45.44,45.44,0,0,0-2.59,5.79c-1.9,4.73-4.16,9.31-6.15,14-4.83,11.39-10.35,22.5-14.93,34-1.63,4.07-3.83,8-5.53,12-4.81,11.43-10.19,22.61-15,34-9.83,23.13-20.08,46.08-30.34,69l.57.67c.92.39,6.61,0,8,0,6.33,0,12.67,0,19,0,.26-.43.75-.7,1-1.14a74.36,74.36,0,0,0,3.65-8.51c2.06-5.05,4.62-9.93,6.63-15a163.16,163.16,0,0,1,6.72-15.31l1-.33a34.78,34.78,0,0,1,5,0c4,0,8,0,12,0,9.33,0,18.67,0,28,0l26,0h9a14.33,14.33,0,0,1,3,0l1,.5c3.41,7.69,6.75,15.44,10.11,23.16,2.32,5.33,4.43,10.73,6.89,16,.17.38.77.38,1,.72h19c1.5,0,6.93.41,8,0l.83-.71Zm18,107.07c-1.22.41-7.29,0-9,0-7.67,0-15.33,0-23,0q-11,0-22,0c-1.63,0-7.88.38-9,0l-.81-.62,31.81-75.3,1,.05c.37.1.66,1.95.78,2.25.64,1.67,1.38,3.32,2,5,2.78,7.06,6.12,13.91,8.86,21,2,5.07,4.48,10,6.54,15,4.38,10.73,9.22,21.24,13.52,32Z"/>
+        <path d="M1324,146.78c-4.72-11.44-10.25-22.58-15-34s-10.42-22.48-15-34c-2.4-6.09-5.59-11.9-8-18-1.35-3.38-3.2-6.62-4.58-10-3-7.38-6.49-14.57-9.38-22-1.06-2.71-2.56-5.29-3.64-8-2.27-5.74-4.92-11.33-7.37-17-.31-.71-.91-1-1.29-1.58l-26,0L1158.5,171.78c.44.09.76.57,1.21.64,2.85.45,6.11,0,9,0,6,0,12.08.15,18-.33,2.19-4.28,4-8.86,5.84-13.32,1.71-4,3.74-8,5.4-12,1.78-4.36,3.65-8.67,5.51-13,.29-.68.89-1,1.25-1.61l84,.29,18,39.95c6,.05,12,0,18,0,3,0,6,.25,9,0l1-.18.32-.46C1331.07,163.6,1327.46,155.19,1324,146.78Zm-46.28-37.4c-2.85.42-6.11,0-9,0-6.67,0-13.33,0-20,0-8,0-16,0-24,0-1.59,0-9.06.38-10,0l-.58-.61c6-15.53,13.32-30.63,19.74-46,2.66-6.35,5.61-12.6,8.1-19,1.18-3,2.43-6,3.65-9,.24-.58.8-.84,1.09-1.3l32.21,75.3C1278.48,108.86,1278.16,109.32,1277.71,109.38Z"/>
+        <path fill-rule="evenodd" d="M1993.29,173.78c10.67-.59,17.26-8.49,17-19a17.34,17.34,0,0,0-18.6-17c-10.54.53-17,8.87-16.65,19C1975.4,166.64,1983.24,174.34,1993.29,173.78Z"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="dna-strand-stage" data-dna-stage aria-hidden="true">
+    <div class="woven-canvas dna-strand-canvas" id="wovenCanvas"></div>
+  </div>
+
+  <nav class="site-social" aria-label="Social media">
+    <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z" />
+      </svg>
+    </a><!-- Paste Facebook URL in href -->
+    <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" />
+        <circle cx="12" cy="12" r="4.1" />
+        <circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none" />
+      </svg>
+    </a><!-- Paste Instagram URL in href -->
+    <a href="#" target="_blank" rel="noopener noreferrer" aria-label="X">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M18.244 3H21l-6.56 7.498L22 21h-5.956l-4.664-6.102L6.04 21H3.28l7.016-8.018L3 3h6.108l4.216 5.573L18.244 3zm-.968 16.2h1.527L8.24 4.71H6.6l10.676 14.49z" />
+      </svg>
+    </a><!-- Paste X URL in href -->
+    <a href="#" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2.5" y="5.2" width="19" height="13.6" rx="4" />
+        <polygon points="10.2,9.2 15.8,12 10.2,14.8" fill="currentColor" stroke="none" />
+      </svg>
+    </a><!-- Paste YouTube URL in href -->
+    <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12.2 3C7.2 3 4.5 6.4 4.5 9.6c0 1.8.8 3.4 2.2 4 .2.1.4 0 .4-.2l.3-1.1c0-.2 0-.3-.1-.5-.4-.6-.7-1.4-.7-2.4 0-2.9 2.2-5.4 5.6-5.4 3.1 0 4.8 1.9 4.8 4.4 0 3.3-1.5 6-3.7 6-1.2 0-2.1-1-1.8-2.2.3-1.4 1-2.9 1-3.9 0-.9-.5-1.6-1.5-1.6-1.2 0-2.1 1.2-2.1 2.8 0 1 .3 1.7.3 1.7l-1.4 5.8c-.4 1.6-.1 3.6 0 3.8 0 .1.2.1.2 0 .1-.1 1.3-1.7 1.7-3.3l.7-2.6c.4.7 1.5 1.3 2.7 1.3 3.5 0 5.9-3.2 5.9-7.4C19.5 6 16.4 3 12.2 3z" />
+      </svg>
+    </a><!-- Paste Pinterest URL in href -->
+  </nav>
+
+  <script defer src="./src/loader.js"></script>
+  <script src="./assets/dna-strand/three.min.js" defer></script>
+  <script src="./assets/dna-strand/original-animation.js" defer></script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
