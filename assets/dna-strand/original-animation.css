@@ -1,0 +1,93 @@
+/**
+ * SENSE Health — Hero & Woven Canvas Stylesheet
+ * Preserves the original Sense Health hero light brand background,
+ * container layout, and responsive rules, with coordinated fast canvas
+ * fade-in for the single-point DNA intro sequence.
+ */
+
+/* Base reset & root tokens relevant to #hero */
+:root {
+  --brand:        #003b59;
+  --brand-dark:   #002840;
+  --brand-mid:    #004e73;
+  --brand-light:  #EBF5FA;
+  --brand-lighter:#F5FAFC;
+  --accent:       #56C7E8;
+  --bg:           #F8FBFC;
+  --bg-alt:       #F2F7FA;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: auto; }
+body {
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+/* Base #hero container */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 140px 0 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Light Brand Identity Hero Background & Woven Canvas */
+#hero {
+  /* Frost White base with subtle brand-tinted radial orbs */
+  background:
+    radial-gradient(ellipse 60% 70% at 15% 45%, rgba(0,59,89,.07)  0%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 85% 55%, rgba(86,199,232,.09) 0%, transparent 65%),
+    radial-gradient(ellipse 80% 50% at 50% 100%, rgba(10,110,146,.05) 0%, transparent 70%),
+    linear-gradient(160deg, #EDF6FC 0%, #F8FBFC 45%, #F2F7FA 100%);
+}
+
+.woven-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 1;
+  pointer-events: none;
+  touch-action: pan-y;
+}
+
+/* Fast fade-in coordinated with the 0.25s Phase 1 single-point stage */
+.woven-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: wovenFadeIn 0.18s ease-out both;
+}
+
+@keyframes wovenFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Legacy background layers explicitly disabled in the live site */
+.hero-mesh, .hero-grid, .hero-video,
+.hero-orb, .ambient-particles { display: none; }
+
+/* Global reduced-motion rule */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Responsive #hero padding/height overrides from the original stylesheet */
+@media (max-width: 1024px) {
+  #hero { min-height: auto; padding: 120px 0 64px; }
+}
+@media (max-width: 768px) {
+  #hero { padding: 100px 0 52px; min-height: auto; }
+}
+@media (max-width: 480px) {
+  #hero { padding: 96px 0 48px; }
+}
