@@ -20,6 +20,13 @@ function copyAssetsPlugin() {
         fs.mkdirSync(path.dirname(loaderDest), { recursive: true });
         fs.copyFileSync(loaderSrc, loaderDest);
       }
+      for (const staticFile of ['robots.txt', 'sitemap.xml']) {
+        const srcFile = path.resolve(__dirname, staticFile);
+        const destFile = path.resolve(__dirname, 'dist', staticFile);
+        if (fs.existsSync(srcFile)) {
+          fs.copyFileSync(srcFile, destFile);
+        }
+      }
     },
   };
 }
